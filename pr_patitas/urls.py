@@ -29,6 +29,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.inicio, name='inicio'),
     path('usuarios/', include('app_usuarios.urls')),
+    path('catalogo/', include('app_catalogo.urls')),
 ]
 
 if settings.DEBUG:

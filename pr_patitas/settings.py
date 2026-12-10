@@ -136,3 +136,6 @@ MEDIA_ROOT = BASE_DIR / 'media'#carpeta del disco donde django esas fotos
 from django.contrib.messages import constants as mensajes
 
 MESSAGE_TAGS = {mensajes.ERROR: "danger"}
+LOGIN_URL = "/usuarios/login/"
+
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7

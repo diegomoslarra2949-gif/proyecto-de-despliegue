@@ -1,0 +1,74 @@
+/* Estilos propios de Patitas del Valle; se suman a Bootstrap. */
+:root {
+    --verde-oscuro: #1f4d40;
+    --verde-medio: #347060;
+    --verde-suave: #e3eee7;
+    --mango: #f2b134;
+    --fondo: #f6f8f4;
+    --texto: #1e2b27;
+  }
+  
+  body {
+    background-color: var(--fondo);
+    color: var(--texto);
+  }
+  
+  .barra-patitas {
+    background-color: var(--verde-oscuro);
+    border-bottom: 4px solid var(--mango);
+  }
+  
+  .portada {
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+  }
+  
+  .portada h1 {
+    color: var(--mango);
+  }
+  
+  .tarjeta-producto,
+  .tarjeta-servicio {
+    border: 0;
+    box-shadow: 0 2px 8px rgba(31, 77, 64, 0.12);
+    transition: transform 0.15s ease;
+  }
+  
+  .tarjeta-producto:hover,
+  .tarjeta-servicio:hover {
+    transform: translateY(-3px);
+  }
+  
+  .imagen-producto {
+    height: 180px;
+    object-fit: cover;
+    background-color: var(--verde-suave);
+  }
+  
+  .sin-imagen {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background-color: var(--verde-suave);
+  }
+  
+  .precio {
+    color: var(--verde-oscuro);
+    font-weight: 700;
+  }
+  
+  .etiqueta {
+    background-color: var(--mango);
+    color: var(--texto);
+    font-weight: 500;
+  }
+  
+  .pie-patitas {
+    background-color: var(--verde-oscuro);
+    color: #ffffff;
+  }
+  

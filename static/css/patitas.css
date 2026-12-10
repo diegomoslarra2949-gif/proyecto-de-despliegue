@@ -71,4 +71,9 @@
     background-color: var(--verde-oscuro);
     color: #ffffff;
   }
+  .aviso-stock {
+    background-color: #ffe5cc;
+    border-color: #fd7e14;
+    color: #9a4d00;
+  }
   

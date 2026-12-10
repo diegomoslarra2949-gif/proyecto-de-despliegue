@@ -19,10 +19,23 @@
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_servicios' %}">Servicios</a></li>
+          {% if perms.app_catalogo.change_producto %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'inicializar' %}">Cargar datos de ejemplo</a></li>
+          {% endif %}
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+          {# menu-citas #}
+          {% endif %}
           {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          {# menu-carrito #}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'ver_carrito' %}">🛒 Carrito
+                  <span class="badge bg-warning text-dark">{{ carrito_cantidad }}</span></a>
+            </li>
           {% if user.is_authenticated %}
             <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">👤 {{ user.first_name|default:user.username }}</a></li>
             <li class="nav-item">

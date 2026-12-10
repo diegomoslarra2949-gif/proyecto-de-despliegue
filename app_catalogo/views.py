@@ -25,6 +25,8 @@ def lista_productos(request):
         "categoria_id": categoria_id,
         "busqueda": busqueda,
     }
+    if request.GET.get("economicos"):
+        productos = productos.filter(precio__lt=50000)
     return render(request, "app_catalogo/productos.html", contexto)
 
 

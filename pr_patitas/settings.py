@@ -133,3 +133,6 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MEDIA_URL = '/media/'#dirrecion web donde se encuentran los archivos multimedia
 MEDIA_ROOT = BASE_DIR / 'media'#carpeta del disco donde django esas fotos
+from django.contrib.messages import constants as mensajes
+
+MESSAGE_TAGS = {mensajes.ERROR: "danger"}

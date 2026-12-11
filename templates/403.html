@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Sin permiso{% endblock %}
+
+{% block contenido %}
+<div class="text-center py-5">
+  <p class="display-1">🚫🐾</p>
+  <h1>No tiene permiso para entrar aquí</h1>
+  <p class="lead">Esta sección es solo para administradores.</p>
+  <a class="btn btn-success" href="{% url 'inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

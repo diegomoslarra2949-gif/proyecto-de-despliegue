@@ -23,14 +23,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-0128c(t^lh-+^nq!)o&3xk387$1owr%$h*65z#-1hcl42e)t!@'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
+DEBUG = False
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 ALLOWED_HOSTS = []
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin', 
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -40,7 +41,7 @@ INSTALLED_APPS = [
     'app_usuarios',
     'app_catalogo',
     'app_pedidos',
-    'app_agenda',    
+    'app_agenda',   
 ]
 
 MIDDLEWARE = [

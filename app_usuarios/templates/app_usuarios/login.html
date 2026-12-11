@@ -12,7 +12,7 @@
     {% endif %}
 
     <form method="post">
-      {%% csrf_token %}
+      {% csrf_token %}
       <input type="hidden" name="next" value="{{ siguiente }}">
       <div class="mb-3">
         <label class="form-label" for="username">Usuario</label>

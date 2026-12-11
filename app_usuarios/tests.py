@@ -97,7 +97,11 @@ class SesionTests(TestCase):
         respuesta = self.client.get(url)
         self.assertRedirects(respuesta, f"{reverse('login')}?next={url}")    
 
-
+    def test_mis_pedidos_exige_iniciar_sesion(self):
+        url = reverse("mis_pedidos")
+        respuesta = self.client.get(url)
+        self.assertRedirects(respuesta, f"{reverse('login')}?next={url}")
+        
 class RolesTests(TestCase):
     def setUp(self):
         self.cliente_rol, self.admin_rol = crear_roles()

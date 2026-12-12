@@ -1,79 +1,167 @@
-/* Estilos propios de Patitas del Valle; se suman a Bootstrap. */
+/* Patitas del Valle · paleta "Cali": azul cobalto, guayaba y sol. Se suma a Bootstrap. */
 :root {
-    --verde-oscuro: #1f4d40;
-    --verde-medio: #347060;
-    --verde-suave: #e3eee7;
-    --mango: #f2b134;
-    --fondo: #f6f8f4;
-    --texto: #1e2b27;
-  }
-  
-  body {
-    background-color: var(--fondo);
-    color: var(--texto);
-  }
-  
-  .barra-patitas {
-    background-color: var(--verde-oscuro);
-    border-bottom: 4px solid var(--mango);
-  }
-  
+  --azul: #2438c9;
+  --azul-profundo: #141e6b;
+  --azul-claro: #c9cffa;
+  --lila: #eceeff;
+  --fondo: #f6f7ff;
+  --guayaba: #d42a62;
+  --guayaba-oscuro: #b01f4f;
+  --sol: #ffd23f;
+  --texto: #1a1f3d;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+main a:not(.btn) {
+  color: var(--azul);
+}
+
+main h1,
+main h2,
+main .h3,
+main .h5 {
+  color: var(--azul-profundo);
+}
+
+/* Menú superior */
+.barra-patitas {
+  background-color: var(--azul-profundo);
+  border-bottom: 4px solid var(--sol);
+}
+
+/* Portada: azul cobalto con un sol en la esquina */
+.portada {
+  background:
+    radial-gradient(circle at 92% 18%, var(--sol) 0 56px, transparent 57px),
+    var(--azul);
+  color: #ffffff;
+  border-radius: 1.25rem;
+  padding: 3rem 2rem;
+}
+
+.portada h1 {
+  color: #ffffff;
+}
+
+.portada .lead {
+  color: #dfe3ff;
+}
+
+/* Tarjetas de productos y servicios */
+.tarjeta-producto,
+.tarjeta-servicio {
+  border: 2px solid var(--azul-claro);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 var(--azul-claro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta-producto:hover,
+.tarjeta-servicio:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--azul-claro);
+}
+
+.imagen-producto {
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--lila);
+}
+
+.sin-imagen {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background-color: var(--lila);
+}
+
+.precio {
+  color: var(--azul);
+  font-weight: 800;
+}
+
+.etiqueta {
+  background-color: var(--sol);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* Botones: "success" de Bootstrap pasa a guayaba (acción principal) */
+.btn-success {
+  --bs-btn-bg: var(--guayaba);
+  --bs-btn-border-color: var(--guayaba);
+  --bs-btn-hover-bg: var(--guayaba-oscuro);
+  --bs-btn-hover-border-color: var(--guayaba-oscuro);
+  --bs-btn-active-bg: var(--guayaba-oscuro);
+  --bs-btn-active-border-color: var(--guayaba-oscuro);
+  --bs-btn-disabled-bg: var(--guayaba);
+  --bs-btn-disabled-border-color: var(--guayaba);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul);
+  --bs-btn-hover-border-color: var(--azul);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--azul);
+  --bs-btn-active-border-color: var(--azul);
+  --bs-btn-active-color: #ffffff;
+}
+
+/* Formularios y foco visible */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 0.2rem rgba(36, 56, 201, 0.2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.barra-patitas :focus-visible {
+  outline-color: var(--sol);
+}
+
+/* Aviso de pocas unidades (ejercicio 4.2) */
+.aviso-stock {
+  background-color: #ffe5cc;
+  border-color: #fd7e14;
+  color: #9a4d00;
+}
+
+/* Pie de página */
+.pie-patitas {
+  background-color: var(--azul-profundo);
+  border-top: 4px solid var(--sol);
+  color: #ffffff;
+}
+
+@media (max-width: 576px) {
   .portada {
-    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
-    color: #ffffff;
-    border-radius: 1rem;
-    padding: 3rem 2rem;
+    background:
+      radial-gradient(circle at 94% 10%, var(--sol) 0 30px, transparent 31px),
+      var(--azul);
+    padding: 2.5rem 1.25rem;
   }
-  
-  .portada h1 {
-    color: var(--mango);
-  }
-  
+}
+
+@media (prefers-reduced-motion: reduce) {
   .tarjeta-producto,
   .tarjeta-servicio {
-    border: 0;
-    box-shadow: 0 2px 8px rgba(31, 77, 64, 0.12);
-    transition: transform 0.15s ease;
+    transition: none;
   }
-  
+
   .tarjeta-producto:hover,
   .tarjeta-servicio:hover {
-    transform: translateY(-3px);
+    transform: none;
   }
-  
-  .imagen-producto {
-    height: 180px;
-    object-fit: cover;
-    background-color: var(--verde-suave);
-  }
-  
-  .sin-imagen {
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    background-color: var(--verde-suave);
-  }
-  
-  .precio {
-    color: var(--verde-oscuro);
-    font-weight: 700;
-  }
-  
-  .etiqueta {
-    background-color: var(--mango);
-    color: var(--texto);
-    font-weight: 500;
-  }
-  
-  .pie-patitas {
-    background-color: var(--verde-oscuro);
-    color: #ffffff;
-  }
-  .aviso-stock {
-    background-color: #ffe5cc;
-    border-color: #fd7e14;
-    color: #9a4d00;
-  }
-  
+}

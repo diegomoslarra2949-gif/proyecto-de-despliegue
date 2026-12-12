@@ -1,9 +1,10 @@
 ﻿Dirección;Qué se comprueba;Código esperado;Código obtenido;Segundos;Estado
-/;Página de inicio;200;200;2.54;PASÓ
-/catalogo/;Catálogo de productos;200;200;1.54;PASÓ
-/catalogo/servicios/;Lista de servicios;200;200;0.54;PASÓ
-/usuarios/login/;Formulario de ingreso;200;200;0.29;PASÓ
-/admin/login/;Ingreso al panel de administración;200;200;0.35;PASÓ
-/static/css/patitas.css;Archivo de diseño (WhiteNoise);200;200;0.26;PASÓ
+/;Página de inicio;200;200;2.61;PASÓ
+/catalogo/;Catálogo de productos;200;200;0.68;PASÓ
+/catalogo/servicios/;Lista de servicios;200;200;0.68;PASÓ
+/usuarios/login/;Formulario de ingreso;200;200;0.32;PASÓ
+/admin/login/;Ingreso al panel de administración;200;200;0.32;PASÓ
+/static/css/patitas.css;Archivo de diseño (WhiteNoise);200;200;0.32;PASÓ
 /tienda/mis-pedidos/;Pedidos sin sesión: redirige al ingreso;302;302;0.25;PASÓ
 /esta-ruta-no-existe/;Página 404 propia;404;404;0.28;PASÓ
+/acerca/;Página Acerca de;200;404;0.26;FALLÓ

@@ -20,6 +20,7 @@ PRUEBAS = [
     ("/static/css/patitas.css", 200, "Archivo de diseño (WhiteNoise)"),
     ("/tienda/mis-pedidos/", 302, "Pedidos sin sesión: redirige al ingreso"),
     ("/esta-ruta-no-existe/", 404, "Página 404 propia"),
+    ("/acerca/", 200, "Página Acerca de"),
 ]
 
 

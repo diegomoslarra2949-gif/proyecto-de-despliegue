@@ -36,8 +36,16 @@ def validar_registro(datos, password, password2):
         errores.append("Ya existe una cuenta con ese correo electrónico.")
 
     telefono = datos["telefono"]
-    if telefono and (not telefono.isdigit() or len(telefono) != 10):
+    if not telefono:
+        errores.append("El teléfono es obligatorio.")
+    elif not telefono.isdigit() or len(telefono) != 10:
         errores.append("El teléfono debe tener exactamente 10 dígitos.")
+
+    if not datos["direccion"]:
+        errores.append("La dirección es obligatoria.")
+        
+    if not datos["barrio"]:
+        errores.append("El barrio es obligatorio.")
     if password != password2:
         errores.append("Las contraseñas no coinciden.")
     else:
@@ -47,6 +55,7 @@ def validar_registro(datos, password, password2):
             errores.extend(error.messages)
 
     return errores
+    
 
 
 def registro(request):

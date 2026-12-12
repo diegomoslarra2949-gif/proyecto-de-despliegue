@@ -2,4 +2,14 @@ v_entorno/
 __pycache__/
 db.sqlite3
 media/
+.DS_Store.env
+staticfiles/
+# Editor y sistema
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# Informes locales
+revision_despliegue.csv
+resultados.xml

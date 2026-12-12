@@ -16,3 +16,6 @@ def panel_administrador(request):
     if not es_administrador(request.user):
         return render(request, "403.html", status=403)
     return redirect("admin:index")
+
+def acerca(request):
+    return render(request, "acerca.html")

@@ -32,7 +32,8 @@ urlpatterns = [
     path('catalogo/', include('app_catalogo.urls')),
     path('tienda/', include('app_pedidos.urls')),
     path('agenda/', include('app_agenda.urls')),
-        path('panel/', views.panel_administrador, name='panel_administrador'),
+    path('panel/', views.panel_administrador, name='panel_administrador'),
+    path('acerca/', views.acerca, name='acerca'),
 ]
 
 if settings.DEBUG:

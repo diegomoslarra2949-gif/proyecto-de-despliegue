@@ -1,0 +1,416 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Cliente",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Administrador",
+    "permissions": [
+      [
+        "add_cita",
+        "app_agenda",
+        "cita"
+      ],
+      [
+        "change_cita",
+        "app_agenda",
+        "cita"
+      ],
+      [
+        "delete_cita",
+        "app_agenda",
+        "cita"
+      ],
+      [
+        "view_cita",
+        "app_agenda",
+        "cita"
+      ],
+      [
+        "add_categoria",
+        "app_catalogo",
+        "categoria"
+      ],
+      [
+        "change_categoria",
+        "app_catalogo",
+        "categoria"
+      ],
+      [
+        "delete_categoria",
+        "app_catalogo",
+        "categoria"
+      ],
+      [
+        "view_categoria",
+        "app_catalogo",
+        "categoria"
+      ],
+      [
+        "add_producto",
+        "app_catalogo",
+        "producto"
+      ],
+      [
+        "change_producto",
+        "app_catalogo",
+        "producto"
+      ],
+      [
+        "delete_producto",
+        "app_catalogo",
+        "producto"
+      ],
+      [
+        "view_producto",
+        "app_catalogo",
+        "producto"
+      ],
+      [
+        "add_servicio",
+        "app_catalogo",
+        "servicio"
+      ],
+      [
+        "change_servicio",
+        "app_catalogo",
+        "servicio"
+      ],
+      [
+        "delete_servicio",
+        "app_catalogo",
+        "servicio"
+      ],
+      [
+        "view_servicio",
+        "app_catalogo",
+        "servicio"
+      ],
+      [
+        "add_detallepedido",
+        "app_pedidos",
+        "detallepedido"
+      ],
+      [
+        "change_detallepedido",
+        "app_pedidos",
+        "detallepedido"
+      ],
+      [
+        "delete_detallepedido",
+        "app_pedidos",
+        "detallepedido"
+      ],
+      [
+        "view_detallepedido",
+        "app_pedidos",
+        "detallepedido"
+      ],
+      [
+        "add_pedido",
+        "app_pedidos",
+        "pedido"
+      ],
+      [
+        "change_pedido",
+        "app_pedidos",
+        "pedido"
+      ],
+      [
+        "delete_pedido",
+        "app_pedidos",
+        "pedido"
+      ],
+      [
+        "view_pedido",
+        "app_pedidos",
+        "pedido"
+      ],
+      [
+        "add_mascota",
+        "app_usuarios",
+        "mascota"
+      ],
+      [
+        "change_mascota",
+        "app_usuarios",
+        "mascota"
+      ],
+      [
+        "delete_mascota",
+        "app_usuarios",
+        "mascota"
+      ],
+      [
+        "view_mascota",
+        "app_usuarios",
+        "mascota"
+      ],
+      [
+        "add_perfil",
+        "app_usuarios",
+        "perfil"
+      ],
+      [
+        "change_perfil",
+        "app_usuarios",
+        "perfil"
+      ],
+      [
+        "delete_perfil",
+        "app_usuarios",
+        "perfil"
+      ],
+      [
+        "view_perfil",
+        "app_usuarios",
+        "perfil"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$l6LYEvMXPp0mqZGcrdrV0C$q4nD4aTmVBFfI6q0L1lwVkr0EDyUaN5kddyN5z2CgBg=",
+    "last_login": "2026-12-10T02:28:02.380Z",
+    "is_superuser": true,
+    "username": "diego",
+    "first_name": "",
+    "last_name": "",
+    "email": "diego@123.co",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-10T00:43:13.204Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$vrO3Vdytfdjt5AxTulXSJt$0Mt+HZ7WaAH9fG1Ey/AR3eKczbetoQytIBjqcyulzdM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "may",
+    "first_name": "malcom",
+    "last_name": "mosquera",
+    "email": "may@23.co",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T01:54:56.198Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$XKukjCHBXpHv9aa8TAqaC0$V1Y5ha1pAMM3IJ/ABT21UT/CkqACO5QFLnCDcAnqUrk=",
+    "last_login": "2026-12-10T01:59:20Z",
+    "is_superuser": false,
+    "username": "ney",
+    "first_name": "neymar",
+    "last_name": "mosquera",
+    "email": "ney@23.co",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-10T01:59:19Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "o1egd7xljwc54xlaihupug2v6osoire9",
+  "fields": {
+    "session_data": ".eJxVjkEOgyAQRe_CuiEoVoLL7nsGMswMhbaRBHVlvLuQuGiXf96bn78LB9sa3bZwcYnEJDpx-715wA_PDdAb5leWmOe1JC-bIi-6yGcm_j4u968gwhLrNwRvRsXQe231cNdkg2FfAxqyCpE0q2C5wcHbXo_AlqpnMKhBc1uFUEpas5j2OnLqjuMEJCQ9sw:1xbt2y:gAwanyFDOFZdYJNji6Pq2c8dPNPPVG09PX8x-4DGFxg",
+    "expire_date": "2026-12-18T05:19:56.453Z"
+  }
+},
+{
+  "model": "app_usuarios.perfil",
+  "pk": 1,
+  "fields": {
+    "usuario": [
+      "ney"
+    ],
+    "telefono": "314567424",
+    "direccion": "carrera27",
+    "barrio": "carrera26"
+  }
+},
+{
+  "model": "app_usuarios.mascota",
+  "pk": 1,
+  "fields": {
+    "propietario": [
+      "may"
+    ],
+    "nombre": "pilon",
+    "especie": "PERRO",
+    "raza": "doberman",
+    "edad_anios": 1
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Alimento",
+    "descripcion": ""
+  }
+},
+{
+  "model": "app_catalogo.producto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Concentrado adulto",
+    "descripcion": "",
+    "precio": "135000.00",
+    "stock": 25,
+    "categoria": 1,
+    "imagen": "",
+    "disponible": true,
+    "creado_en": "2026-12-10T01:26:32.660Z"
+  }
+},
+{
+  "model": "app_catalogo.servicio",
+  "pk": 1,
+  "fields": {
+    "nombre": "may",
+    "tipo": "PELUQUERIA",
+    "descripcion": "esta muy peludo",
+    "precio": "60000.00",
+    "duracion_minutos": 60,
+    "imagen": "",
+    "activo": true
+  }
+},
+{
+  "model": "app_pedidos.pedido",
+  "pk": 1,
+  "fields": {
+    "cliente": [
+      "may"
+    ],
+    "creado_en": "2026-12-11T04:14:37.471Z",
+    "estado": "PAGADO",
+    "metodo_pago": "TRANSFERENCIA",
+    "direccion_entrega": "carrera23",
+    "notas": "bien",
+    "total": "0.00"
+  }
+},
+{
+  "model": "app_agenda.cita",
+  "pk": 1,
+  "fields": {
+    "cliente": [
+      "diego"
+    ],
+    "mascota": 1,
+    "servicio": 1,
+    "fecha_hora": "2026-12-10T08:00:00Z",
+    "estado": "CONFIRMADA",
+    "observaciones": "excelente",
+    "creada_en": "2026-12-11T04:15:18.273Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-10T02:29:22.589Z",
+    "user": [
+      "diego"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "ney",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Staff status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-11T04:10:51.997Z",
+    "user": [
+      "diego"
+    ],
+    "content_type": [
+      "app_usuarios",
+      "mascota"
+    ],
+    "object_id": "1",
+    "object_repr": "pilon (Perro)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-12-11T04:13:49.553Z",
+    "user": [
+      "diego"
+    ],
+    "content_type": [
+      "app_catalogo",
+      "servicio"
+    ],
+    "object_id": "1",
+    "object_repr": "may (Peluquería)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-12-11T04:14:37.477Z",
+    "user": [
+      "diego"
+    ],
+    "content_type": [
+      "app_pedidos",
+      "pedido"
+    ],
+    "object_id": "1",
+    "object_repr": "Pedido #1 de may",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-12-11T04:15:18.279Z",
+    "user": [
+      "diego"
+    ],
+    "content_type": [
+      "app_agenda",
+      "cita"
+    ],
+    "object_id": "1",
+    "object_repr": "may - pilon - 10/12/2026 03:00",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+}
+]

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from app_usuarios.validadores import validar_direccion
 
 from app_catalogo.models import Producto
 
@@ -21,7 +22,7 @@ class Pedido(models.Model):
     creado_en = models.DateTimeField(auto_now_add=True)
     estado = models.CharField(max_length=10, choices=ESTADOS, default="PENDIENTE")
     metodo_pago = models.CharField(max_length=15, choices=METODOS_PAGO, default="CONTRAENTREGA")
-    direccion_entrega = models.CharField(max_length=200)
+    direccion_entrega = models.CharField(max_length=200, validators=[validar_direccion])
     notas = models.CharField(max_length=200, blank=True)
     total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
 

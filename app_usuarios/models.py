@@ -1,14 +1,14 @@
 from django.conf import settings
 from django.db import models
-
+from .validadores import validar_barrio, validar_celular, validar_direccion
 
 class Perfil(models.Model):
     """Datos adicionales del cliente. Se une 1 a 1 con el usuario de Django."""
 
     usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="perfil")
-    telefono = models.CharField(max_length=15, blank=True, verbose_name="Teléfono")
-    direccion = models.CharField(max_length=200, blank=True, verbose_name="Dirección")
-    barrio = models.CharField(max_length=80, blank=True)
+    telefono = models.CharField(max_length=15, blank=True, verbose_name="Teléfono", validators=[validar_celular])
+    direccion = models.CharField(max_length=200, blank=True, verbose_name="Dirección", validators=[validar_direccion])
+    barrio = models.CharField(max_length=80, blank=True, verbose_name="Barrio", validators=[validar_barrio])
 
     def __str__(self):
         return f"Perfil de {self.usuario.username}"

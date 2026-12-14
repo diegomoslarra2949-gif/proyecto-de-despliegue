@@ -1,7 +1,7 @@
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
-
+from django.core.exceptions import ValidationError
 from app_usuarios.permisos import crear_roles
 
 from .models import Categoria, Producto, Servicio
@@ -65,3 +65,15 @@ class InicializarTests(TestCase):
         respuesta = self.client.get(reverse("inicializar"))
         self.assertEqual(respuesta.status_code, 302)
         self.assertIn(reverse("login"), respuesta.url)
+
+class PrecioTests(TestCase):
+    def test_producto_con_precio_negativo_no_es_valido(self):
+        categoria = Categoria.objects.create(nombre="Alimento")
+        producto = Producto(nombre="Prueba", categoria=categoria, precio=-5, stock=1)
+        with self.assertRaises(ValidationError):
+            producto.full_clean()
+
+    def test_servicio_con_precio_cero_no_es_valido(self):
+        servicio = Servicio(nombre="Baño", tipo="PASEO", precio=0)
+        with self.assertRaises(ValidationError):
+            servicio.full_clean()        

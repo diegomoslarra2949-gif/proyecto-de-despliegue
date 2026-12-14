@@ -87,6 +87,9 @@ def confirmar_pedido(request):
 
         if not datos["direccion_entrega"]:
             errores.append("La dirección de entrega es obligatoria.")
+        elif len(datos["direccion_entrega"]) < 6:
+            errores.append("Escriba la dirección de entrega completa (por ejemplo, Calle 5 # 38-20).")
+        
         if datos["metodo_pago"] not in metodos_validos:
             errores.append("Seleccione un método de pago válido.")
         if total < 20000:

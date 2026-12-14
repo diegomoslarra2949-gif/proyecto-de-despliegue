@@ -12,7 +12,13 @@ from .permisos import crear_roles
 from django.core.validators import validate_email
 
 CAMPOS_REGISTRO = ("username", "first_name", "last_name", "email", "email2", "telefono", "direccion", "barrio")
+def contar_letras(texto):
+    return sum(caracter.isalpha() for caracter in texto)
 
+
+def direccion_valida(texto):
+    """Debe tener letras y al menos un número (por ejemplo, Calle 5 # 38-20)."""
+    return len(texto) >= 6 and contar_letras(texto) >= 3 and any(c.isdigit() for c in texto)
 
 def validar_registro(datos, password, password2):
     """Devuelve una lista con los mensajes de error (vacía si todo está bien)."""
@@ -48,12 +54,17 @@ def validar_registro(datos, password, password2):
         errores.append("El teléfono debe tener exactamente 10 dígitos.")
     elif not telefono.startswith("3") or len(set(telefono)) == 1:
         errores.append("Ingrese un celular colombiano válido: empieza por 3 (por ejemplo 3001234567).")
+    
+    if not datos["barrio"]:
+        errores.append("El barrio es obligatorio.")
+    elif contar_letras(datos["barrio"]) < 3:
+        errores.append("Escriba el nombre del barrio (por ejemplo, San Fernando).")
 
     if not datos["direccion"]:
         errores.append("La dirección es obligatoria.")
-    if not datos["barrio"]:
-        errores.append("El barrio es obligatorio.")
-
+    elif not direccion_valida(datos["direccion"]):
+        errores.append("Escriba la dirección completa, con letras y números (por ejemplo, Calle 5 # 38-20).")
+    
     if password != password2:
         errores.append("Las contraseñas no coinciden.")
     else:

@@ -9,8 +9,9 @@ from django.views.decorators.http import require_POST
 from django.contrib.auth import authenticate, login, logout
 from .models import Mascota, Perfil
 from .permisos import crear_roles
+from django.core.validators import validate_email
 
-CAMPOS_REGISTRO = ("username", "first_name", "last_name", "email", "telefono", "direccion", "barrio")
+CAMPOS_REGISTRO = ("username", "first_name", "last_name", "email", "email2", "telefono", "direccion", "barrio")
 
 
 def validar_registro(datos, password, password2):
@@ -25,27 +26,34 @@ def validar_registro(datos, password, password2):
         errores.append("Ese nombre de usuario ya está en uso.")
 
     if not datos["first_name"]:
-         errores.append("El nombre es obligatorio.")
+        errores.append("El nombre es obligatorio.")
     elif sum(caracter.isalpha() for caracter in datos["first_name"]) < 2:
-         errores.append("El nombre debe tener al menos 2 letras.")
-         
-    correo = datos["email"]
-    if "@" not in correo or "." not in correo.split("@")[-1]:
+        errores.append("El nombre debe tener al menos 2 letras.")
+
+    correo = datos["email"].lower()
+    try:
+        validate_email(correo)
+    except ValidationError:
         errores.append("El correo electrónico no es válido.")
-    elif User.objects.filter(email__iexact=correo).exists():
-        errores.append("Ya existe una cuenta con ese correo electrónico.")
+    else:
+        if User.objects.filter(email__iexact=correo).exists():
+            errores.append("Ya existe una cuenta con ese correo electrónico.")
+        elif correo != datos["email2"].lower():
+            errores.append("Los correos electrónicos no coinciden.")
 
     telefono = datos["telefono"]
     if not telefono:
         errores.append("El teléfono es obligatorio.")
-    elif not telefono.isdigit() or len(telefono) != 10:
+    elif not (telefono.isascii() and telefono.isdigit()) or len(telefono) != 10:
         errores.append("El teléfono debe tener exactamente 10 dígitos.")
+    elif not telefono.startswith("3") or len(set(telefono)) == 1:
+        errores.append("Ingrese un celular colombiano válido: empieza por 3 (por ejemplo 3001234567).")
 
     if not datos["direccion"]:
         errores.append("La dirección es obligatoria.")
-        
     if not datos["barrio"]:
         errores.append("El barrio es obligatorio.")
+
     if password != password2:
         errores.append("Las contraseñas no coinciden.")
     else:
@@ -55,7 +63,6 @@ def validar_registro(datos, password, password2):
             errores.extend(error.messages)
 
     return errores
-    
 
 
 def registro(request):

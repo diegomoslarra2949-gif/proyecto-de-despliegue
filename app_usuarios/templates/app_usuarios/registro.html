@@ -27,9 +27,14 @@
           <label class="form-label" for="email">Correo electrónico</label>
           <input class="form-control" type="email" id="email" name="email" value="{{ datos.email }}" required>
         </div>
+        <div class="mb-3">
+          <label class="form-label" for="email2">Confirmar correo electrónico</label>
+          <input class="form-control" type="email" id="email2" name="email2" value="{{ datos.email2 }}" required>
+        </div>
         <div class="col-md-6">
           <label class="form-label" for="telefono">Teléfono (solo números)</label>
-          <input class="form-control" type="text" id="telefono" name="telefono" value="{{ datos.telefono }}">
+          <input class="form-control" type="tel" id="telefono" name="telefono" inputmode="numeric"
+            maxlength="10" pattern="3[0-9]{9}" placeholder="3001234567" value="{{ datos.telefono }}" required>
         </div>
         <div class="col-md-6">
           <label class="form-label" for="barrio">Barrio</label>

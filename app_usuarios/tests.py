@@ -10,6 +10,7 @@ DATOS_VALIDOS = {
     "last_name": "Gómez",
     "username": "laura",
     "email": "laura@correo.example",
+    "email2": "laura@correo.example",
     "telefono": "3001234567",
     "barrio": "San Fernando",
     "direccion": "Calle 5 # 38-20",
@@ -53,7 +54,24 @@ class RegistroTests(TestCase):
         respuesta = self.client.post(reverse("registro"), datos)
         self.assertFalse(User.objects.filter(username="laura").exists())
         self.assertEqual(respuesta.status_code, 200)
+    
+    def test_telefono_debe_iniciar_en_3(self):
+        respuesta = self.client.post(reverse("registro"), {**DATOS_VALIDOS, "telefono": "1234567890"})
+        self.assertContains(respuesta, "celular colombiano válido")
+        self.assertFalse(User.objects.filter(username="laura").exists())
 
+    def test_telefono_con_digitos_repetidos_es_rechazado(self):
+        respuesta = self.client.post(reverse("registro"), {**DATOS_VALIDOS, "telefono": "3333333333"})
+        self.assertContains(respuesta, "celular colombiano válido")
+
+    def test_correos_distintos_son_rechazados(self):
+        respuesta = self.client.post(reverse("registro"), {**DATOS_VALIDOS, "email2": "otro@correo.example"})
+        self.assertContains(respuesta, "Los correos electrónicos no coinciden.")
+        self.assertFalse(User.objects.filter(username="laura").exists())
+
+    def test_direccion_es_obligatoria(self):
+        respuesta = self.client.post(reverse("registro"), {**DATOS_VALIDOS, "direccion": "   "})
+        self.assertContains(respuesta, "La dirección es obligatoria.")
 
 class SesionTests(TestCase):
     def setUp(self):

@@ -31,6 +31,9 @@ class Producto(models.Model):
 
     class Meta:
         ordering = ["nombre"]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(precio__gt=0), name="producto_precio_mayor_cero"),
+        ]
 
     def __str__(self):
         return self.nombre
@@ -46,13 +49,20 @@ class Servicio(models.Model):
     nombre = models.CharField(max_length=120)
     tipo = models.CharField(max_length=12, choices=TIPOS)
     descripcion = models.TextField(blank=True, verbose_name="Descripción")
-    precio = models.DecimalField(max_digits=10, decimal_places=2)
+    precio = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(1, message="El precio debe ser mayor que cero.")],
+    )
     duracion_minutos = models.PositiveIntegerField(default=60, verbose_name="Duración (minutos)")
     imagen = models.ImageField(upload_to="servicios/", blank=True)
     activo = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["tipo", "nombre"]
-
+        constraints = [
+            models.CheckConstraint(condition=models.Q(precio__gt=0), name="servicio_precio_mayor_cero"),
+        ]
+        
     def __str__(self):
         return f"{self.nombre} ({self.get_tipo_display()})"

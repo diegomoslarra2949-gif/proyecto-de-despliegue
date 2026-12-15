@@ -1,167 +1,208 @@
-/* Patitas del Valle · paleta "Cali": azul cobalto, guayaba y sol. Se suma a Bootstrap. */
+/* Patitas del Valle · estilo neo-brutalista propio. Se carga después de Bootstrap. */
 :root {
-  --azul: #2438c9;
-  --azul-profundo: #141e6b;
-  --azul-claro: #c9cffa;
-  --lila: #eceeff;
-  --fondo: #f6f7ff;
-  --guayaba: #d42a62;
-  --guayaba-oscuro: #b01f4f;
-  --sol: #ffd23f;
-  --texto: #1a1f3d;
+  --negro: #000;
+  --lima: #c8ff2e;
+  --tomate: #ff4a1c;
+  --hueso: #f1f1ea;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-pill: 0;
 }
 
 body {
-  background-color: var(--fondo);
-  color: var(--texto);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--negro);
+  background-color: #fff;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
 }
+
+h1, h2, h3, .h3, .h5 { font-weight: 700; letter-spacing: -0.02em; }
+main h1 { text-transform: uppercase; letter-spacing: -0.03em; }
+.text-muted { color: #444 !important; }
 
 main a:not(.btn) {
-  color: var(--azul);
+  color: var(--negro);
+  text-decoration: underline;
+  text-decoration-color: var(--tomate);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+main a:not(.btn):hover { background: var(--lima); }
+
+/* Botones */
+.btn {
+  --bs-btn-border-width: 3px;
+  --bs-btn-font-weight: 700;
+  box-shadow: 4px 4px 0 var(--negro);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--negro); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--negro); }
+
+.btn-success {
+  --bs-btn-bg: var(--negro);
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: var(--negro);
+  --bs-btn-hover-bg: var(--tomate);
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: var(--negro);
+  --bs-btn-active-bg: var(--tomate);
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: var(--negro);
+  --bs-btn-disabled-bg: #777;
+  --bs-btn-disabled-border-color: var(--negro);
 }
 
-main h1,
-main h2,
-main .h3,
-main .h5 {
-  color: var(--azul-profundo);
+.btn-outline-success,
+.btn-outline-secondary,
+.btn-outline-danger {
+  --bs-btn-color: var(--negro);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--negro);
+  --bs-btn-hover-bg: var(--lima);
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: var(--negro);
+  --bs-btn-active-bg: var(--lima);
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: var(--negro);
 }
+.btn-outline-danger { --bs-btn-hover-bg: var(--tomate); --bs-btn-active-bg: var(--tomate); }
+
+.btn-link, .btn-link:hover { box-shadow: none; transform: none; --bs-btn-border-width: 0; }
 
 /* Menú superior */
-.barra-patitas {
-  background-color: var(--azul-profundo);
-  border-bottom: 4px solid var(--sol);
+.barra-patitas { background: var(--negro); border-bottom: 6px solid var(--lima); }
+.barra-patitas .navbar-brand { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; color: #fff; }
+.barra-patitas .nav-link { font-weight: 700; color: #fff; padding: 0.5rem 0.9rem; }
+.barra-patitas .nav-link:hover,
+.barra-patitas .nav-link:focus { background: var(--lima); color: var(--negro); }
+.barra-patitas .navbar-toggler { border: 3px solid #fff; }
+.barra-patitas .btn, .barra-patitas .btn:hover { box-shadow: none; transform: none; }
+.barra-patitas .btn-light {
+  --bs-btn-bg: var(--lima);
+  --bs-btn-border-color: var(--lima);
+  --bs-btn-color: var(--negro);
+  --bs-btn-hover-bg: var(--tomate);
+  --bs-btn-hover-border-color: var(--tomate);
+  --bs-btn-hover-color: var(--negro);
+}
+.barra-patitas .btn-outline-light {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: var(--tomate);
+  --bs-btn-hover-border-color: var(--tomate);
+  --bs-btn-hover-color: var(--negro);
 }
 
-/* Portada: azul cobalto con un sol en la esquina */
+/* Portada */
 .portada {
-  background:
-    radial-gradient(circle at 92% 18%, var(--sol) 0 56px, transparent 57px),
-    var(--azul);
-  color: #ffffff;
-  border-radius: 1.25rem;
-  padding: 3rem 2rem;
+  position: relative;
+  background: var(--lima);
+  color: var(--negro);
+  border: 4px solid var(--negro);
+  border-radius: 0;
+  box-shadow: 10px 10px 0 var(--negro);
+  padding: 3.5rem 2rem;
+  text-align: left !important;
 }
-
-.portada h1 {
-  color: #ffffff;
+.portada::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 56px;
+  height: 56px;
+  background: var(--tomate);
+  border: 4px solid var(--negro);
+  transform: rotate(8deg);
 }
-
-.portada .lead {
-  color: #dfe3ff;
-}
+.portada h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -0.04em; color: var(--negro); }
+.portada mark { background: var(--tomate); color: var(--negro); padding: 0 0.2em; }
+.portada .lead { font-weight: 500; color: var(--negro); max-width: 40rem; }
 
 /* Tarjetas de productos y servicios */
 .tarjeta-producto,
-.tarjeta-servicio {
-  border: 2px solid var(--azul-claro);
-  border-radius: 1rem;
-  box-shadow: 5px 5px 0 var(--azul-claro);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.tarjeta-servicio,
+.card {
+  border: 4px solid var(--negro);
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--negro);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
-
 .tarjeta-producto:hover,
-.tarjeta-servicio:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--azul-claro);
-}
+.tarjeta-servicio:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--negro); }
 
-.imagen-producto {
-  height: 180px;
-  object-fit: cover;
-  background-color: var(--lila);
-}
+.imagen-producto,
+.sin-imagen { height: 180px; background: var(--lima); border-bottom: 4px solid var(--negro); }
+.imagen-producto { object-fit: cover; }
+.sin-imagen { display: flex; align-items: center; justify-content: center; font-size: 3rem; }
 
-.sin-imagen {
-  height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  background-color: var(--lila);
-}
+.precio { color: var(--negro); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; }
 
-.precio {
-  color: var(--azul);
-  font-weight: 800;
-}
+/* Etiquetas */
+.badge { border: 2px solid var(--negro); font-weight: 700; }
+.etiqueta { background: var(--lima) !important; color: var(--negro) !important; }
+.badge.bg-warning { background: var(--tomate) !important; color: var(--negro) !important; }
+.badge.bg-success { background: var(--lima) !important; color: var(--negro) !important; }
+.badge.bg-secondary { background: #fff !important; color: var(--negro) !important; }
 
-.etiqueta {
-  background-color: var(--sol);
-  color: var(--texto);
-  font-weight: 600;
+/* Avisos */
+.alert {
+  border: 4px solid var(--negro);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--negro);
+  background: #fff;
+  color: var(--negro);
+  font-weight: 500;
 }
+.alert-success { background: var(--lima); }
+.alert-danger { background: var(--tomate); }
+.alert-warning { background: #ffe14d; }
+.alert-light { background: var(--hueso); }
+.alert.aviso-stock { background: #ff9f1c; }
 
-/* Botones: "success" de Bootstrap pasa a guayaba (acción principal) */
-.btn-success {
-  --bs-btn-bg: var(--guayaba);
-  --bs-btn-border-color: var(--guayaba);
-  --bs-btn-hover-bg: var(--guayaba-oscuro);
-  --bs-btn-hover-border-color: var(--guayaba-oscuro);
-  --bs-btn-active-bg: var(--guayaba-oscuro);
-  --bs-btn-active-border-color: var(--guayaba-oscuro);
-  --bs-btn-disabled-bg: var(--guayaba);
-  --bs-btn-disabled-border-color: var(--guayaba);
+/* Formularios */
+.form-label { font-weight: 700; }
+.form-control,
+.form-select {
+  border: 3px solid var(--negro);
+  border-radius: 0;
+  background-color: #fff;
+  box-shadow: 4px 4px 0 var(--negro);
 }
-
-.btn-outline-success {
-  --bs-btn-color: var(--azul);
-  --bs-btn-border-color: var(--azul);
-  --bs-btn-hover-bg: var(--azul);
-  --bs-btn-hover-border-color: var(--azul);
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-bg: var(--azul);
-  --bs-btn-active-border-color: var(--azul);
-  --bs-btn-active-color: #ffffff;
-}
-
-/* Formularios y foco visible */
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 0.2rem rgba(36, 56, 201, 0.2);
+  border-color: var(--negro);
+  box-shadow: 4px 4px 0 var(--tomate);
+  outline: 3px solid var(--negro);
+  outline-offset: 0;
 }
+.form-check-input { border: 3px solid var(--negro); border-radius: 0; }
+.form-check-input:checked { background-color: var(--negro); border-color: var(--negro); }
 
-:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 2px;
-}
-
-.barra-patitas :focus-visible {
-  outline-color: var(--sol);
-}
-
-/* Aviso de pocas unidades (ejercicio 4.2) */
-.aviso-stock {
-  background-color: #ffe5cc;
-  border-color: #fd7e14;
-  color: #9a4d00;
-}
+/* Tablas y listas */
+.table { --bs-table-bg: #fff; --bs-table-hover-bg: var(--lima); border: 4px solid var(--negro); }
+.table thead th { background: var(--negro); color: #fff; border: 0; }
+.table > :not(caption) > * > * { border-bottom: 2px solid var(--negro); }
+.list-group { border: 4px solid var(--negro); box-shadow: 6px 6px 0 var(--negro); }
+.list-group-item { border: 0; border-bottom: 3px solid var(--negro); }
+.list-group-item:last-child { border-bottom: 0; }
 
 /* Pie de página */
-.pie-patitas {
-  background-color: var(--azul-profundo);
-  border-top: 4px solid var(--sol);
-  color: #ffffff;
-}
+.pie-patitas { background: var(--negro); color: #fff; font-weight: 500; border-top: 6px solid var(--tomate); }
+
+:focus-visible { outline: 3px solid var(--tomate); outline-offset: 2px; }
 
 @media (max-width: 576px) {
-  .portada {
-    background:
-      radial-gradient(circle at 94% 10%, var(--sol) 0 30px, transparent 31px),
-      var(--azul);
-    padding: 2.5rem 1.25rem;
-  }
+  .portada { padding: 2.25rem 1.25rem; box-shadow: 6px 6px 0 var(--negro); }
+  .card, .tarjeta-producto, .tarjeta-servicio { box-shadow: 5px 5px 0 var(--negro); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tarjeta-producto,
-  .tarjeta-servicio {
-    transition: none;
-  }
-
-  .tarjeta-producto:hover,
-  .tarjeta-servicio:hover {
-    transform: none;
-  }
+  .btn, .tarjeta-producto, .tarjeta-servicio, .card { transition: none; }
+  .btn:hover, .tarjeta-producto:hover, .tarjeta-servicio:hover { transform: none; }
 }

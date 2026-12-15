@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 
-
+# creamos las clases para el catálogo de productos y servicios
 class Categoria(models.Model):
     nombre = models.CharField(max_length=60, unique=True, verbose_name="Nombre de la categoría")
     descripcion = models.CharField(max_length=200, blank=True, verbose_name="Descripción")

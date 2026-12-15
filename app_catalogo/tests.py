@@ -6,7 +6,8 @@ from app_usuarios.permisos import crear_roles
 
 from .models import Categoria, Producto, Servicio
 
-
+#crear_roles dentro de class CatalogoTests(TestCase):
+#creas la funcion 
 class CatalogoTests(TestCase):
     def setUp(self):
         alimento = Categoria.objects.create(nombre="Alimento")

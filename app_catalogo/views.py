@@ -1,14 +1,21 @@
+
+# Importamos las funciones que necesitamos para mostrar mensajes y trabajar con las páginas.
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
+# Importamos las funciones que permiten crear los roles y controlar el acceso de los administradores.
 from app_usuarios.permisos import crear_roles, solo_administradores
 
+# Importamos los modelos que utilizamos para manejar categorías, productos y servicios.
 from .models import Categoria, Producto, Servicio
 
 
+# Esta función muestra los productos que se encuentran disponibles.
 def lista_productos(request):
+
     productos = Producto.objects.filter(disponible=True).select_related("categoria")
+
     categorias = Categoria.objects.all()
 
     categoria_id = request.GET.get("categoria", "")
@@ -17,6 +24,7 @@ def lista_productos(request):
     if categoria_id.isdigit():
         productos = productos.filter(categoria_id=int(categoria_id))
 
+    # Si escribió algo en el buscador, mostramos los productos que coincidan con ese nombre.
     if busqueda:
         productos = productos.filter(nombre__icontains=busqueda)
 
@@ -29,37 +37,61 @@ def lista_productos(request):
         "categoria_id": categoria_id,
         "busqueda": busqueda,
     }
+
     return render(request, "app_catalogo/productos.html", contexto)
 
+
 def detalle_producto(request, id):
+
     producto = get_object_or_404(Producto, id=id, disponible=True)
+
+    # Enviamos el producto a la página donde se muestran sus detalles.
     return render(request, "app_catalogo/producto_detalle.html", {"producto": producto})
 
 
+# Esta función muestra los servicios que ofrece el negocio.
 def lista_servicios(request):
+
+    # Consultamos solamente los servicios que se encuentran activos.
     servicios = Servicio.objects.filter(activo=True)
+
     return render(request, "app_catalogo/servicios.html", {"servicios": servicios})
 
 
+# Permitimos ingresar a esta función solamente a usuarios que hayan iniciado sesión.
+# También verificamos que el usuario tenga permisos de administrador.
 @login_required
+def detalle_servicio(request, id):
+    
+        servicio = get_object_or_404(Servicio, id=id, activo=True)
+    
+        return render(request, "app_catalogo/servicio_detalle.html", {"servicio": servicio})
+
 @solo_administradores
 def inicializar(request):
-    """Carga datos de ejemplo (categorías, productos y servicios) y crea los roles.
 
-    Es seguro ejecutarla varias veces: usa get_or_create, así que no duplica registros.
-    """
-    crear_roles()
+    crear_roles()#utilizo crear_roles para asegurarme de que los roles estén creados antes de inicializar los datos.
 
     categorias = {}
+
     for nombre, descripcion in [
         ("Alimento", "Concentrados y snacks para perros y gatos"),
         ("Juguetes", "Diversión para todas las edades"),
         ("Accesorios", "Collares, correas, camas y transportadoras"),
         ("Higiene", "Shampoo, cepillos y cuidado diario"),
     ]:
-        categoria, _ = Categoria.objects.get_or_create(nombre=nombre, defaults={"descripcion": descripcion})
+
+        # Buscamos la categoría y, si todavía no existe, la creamos.
+        # También guardamos su descripción como información inicial.
+        categoria, _ = Categoria.objects.get_or_create(
+            nombre=nombre,
+            defaults={"descripcion": descripcion}
+        )
+
+        # Guardamos la categoría en el diccionario para utilizarla después.
         categorias[nombre] = categoria
 
+    # Cada uno tiene nombre, categoría, precio, cantidad disponible y descripción.
     productos = [
         ("Concentrado adulto raza mediana 8 kg", "Alimento", 135000, 25, "Alimento completo y balanceado para perros adultos."),
         ("Concentrado gatito 3 kg", "Alimento", 78000, 18, "Nutrición para el crecimiento de gatos hasta el año."),
@@ -74,7 +106,10 @@ def inicializar(request):
         ("Cepillo desenredante", "Higiene", 21000, 30, "Elimina nudos y pelo muerto sin lastimar."),
         ("Arena sanitaria 10 kg", "Higiene", 42000, 15, "Alta absorción y control de olores."),
     ]
+
     for nombre, categoria, precio, stock, descripcion in productos:
+
+        
         Producto.objects.get_or_create(
             nombre=nombre,
             defaults={
@@ -85,6 +120,7 @@ def inicializar(request):
             },
         )
 
+    
     servicios = [
         ("Baño y corte canino", "PELUQUERIA", 65000, 90, "Baño, secado, corte de pelo y de uñas."),
         ("Baño higiénico para gatos", "PELUQUERIA", 55000, 60, "Baño suave y secado con manejo tranquilo."),
@@ -92,11 +128,23 @@ def inicializar(request):
         ("Vacunación y desparasitación", "VETERINARIA", 60000, 30, "Aplicación según el esquema recomendado por el médico."),
         ("Paseo de una hora", "PASEO", 25000, 60, "Paseo supervisado por zonas verdes cercanas."),
     ]
+
     for nombre, tipo, precio, duracion, descripcion in servicios:
+
+        # Registramos cada servicio solamente si no existe previamente.
         Servicio.objects.get_or_create(
             nombre=nombre,
-            defaults={"tipo": tipo, "precio": precio, "duracion_minutos": duracion, "descripcion": descripcion},
+            defaults={
+                "tipo": tipo,
+                "precio": precio,
+                "duracion_minutos": duracion,
+                "descripcion": descripcion
+            },
         )
 
-    messages.success(request, "Datos de ejemplo cargados y roles creados correctamente.")
+    messages.success(
+        request,
+        "Datos de ejemplo cargados y roles creados correctamente."
+    )
+
     return redirect("lista_productos")

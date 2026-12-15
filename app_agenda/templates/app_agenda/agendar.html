@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block titulo %}Agendar cita{% endblock %}
@@ -5,33 +6,115 @@
 {% block contenido %}
 <div class="row justify-content-center">
   <div class="col-md-6">
+
     <h1 class="h3 mb-1">Agendar: {{ servicio.nombre }}</h1>
-    <p class="text-muted">{{ servicio.get_tipo_display }} · {{ servicio.duracion_minutos }} min · ${{ servicio.precio|floatformat:0 }}</p>
+
+    <p class="text-muted">
+      {{ servicio.get_tipo_display }} ·
+      {{ servicio.duracion_minutos }} min ·
+      ${{ servicio.precio|floatformat:0 }}
+    </p>
+
     {% include 'incluidos/errores.html' %}
 
     <form method="post">
       {% csrf_token %}
+
       <div class="mb-3">
         <label class="form-label" for="mascota">Mascota</label>
+
         <select class="form-select" id="mascota" name="mascota" required>
           <option value="">-- Seleccione --</option>
+
           {% for mascota in mascotas %}
-          <option value="{{ mascota.id }}" {% if datos.mascota == mascota.id|stringformat:"s" %}selected{% endif %}>{{ mascota }}</option>
+            <option value="{{ mascota.id }}"
+              {% if datos.mascota == mascota.id|stringformat:"s" %}selected{% endif %}>
+              {{ mascota }}
+            </option>
           {% endfor %}
         </select>
       </div>
+
       <div class="mb-3">
-        <label class="form-label" for="fecha_hora">Fecha y hora</label>
-        <input class="form-control" type="datetime-local" id="fecha_hora" name="fecha_hora" step="1800"
-               value="{{ datos.fecha_hora }}" required>
-        <div class="form-text">Lunes a sábado, de 8:00 a.m. a 5:00 p.m., en punto o y media.</div>
+        <label class="form-label" for="fecha">Fecha</label>
+
+        <input
+          class="form-control"
+          type="date"
+          id="fecha"
+          name="fecha"
+          value="{{ datos.fecha }}"
+          required>
       </div>
+
       <div class="mb-3">
-        <label class="form-label" for="observaciones">Observaciones (opcional)</label>
-        <input class="form-control" type="text" id="observaciones" name="observaciones" value="{{ datos.observaciones }}">
+        <label class="form-label">Hora de la cita</label>
+
+        <div class="row g-2">
+
+          <div class="col-4">
+            <select class="form-select" name="hora" required>
+              <option value="">Hora</option>
+
+              {% for h in horas %}
+                <option value="{{ h }}"
+                  {% if datos.hora == h|stringformat:"s" %}selected{% endif %}>
+                  {{ h|stringformat:"02d" }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-4">
+            <select class="form-select" name="minuto" required>
+              <option value="">Minutos</option>
+
+              {% for m in minutos %}
+                <option value="{{ m }}"
+                  {% if datos.minuto == m|stringformat:"s" %}selected{% endif %}>
+                  {{ m|stringformat:"02d" }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-4">
+            <select class="form-select" name="periodo" required>
+              <option value="">AM / PM</option>
+              <option value="AM" {% if datos.periodo == "AM" %}selected{% endif %}>AM</option>
+              <option value="PM" {% if datos.periodo == "PM" %}selected{% endif %}>PM</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-text">
+          Lunes a viernes: 8:00 AM a 5:00 PM.
+          Sábados: 8:00 AM a 12:00 PM.
+        </div>
       </div>
-      <button class="btn btn-success" type="submit">Solicitar cita</button>
-      <a class="btn btn-link" href="{% url 'lista_servicios' %}">Cancelar</a>
+
+      <div class="mb-3">
+        <label class="form-label" for="observaciones">
+          Observaciones (opcional)
+        </label>
+
+        <input
+          class="form-control"
+          type="text"
+          id="observaciones"
+          name="observaciones"
+          value="{{ datos.observaciones }}">
+      </div>
+
+      <button class="btn btn-success" type="submit">
+        Solicitar cita
+      </button>
+
+      <a class="btn btn-link" href="{% url 'lista_servicios' %}">
+        Cancelar
+      </a>
+
     </form>
   </div>
 </div>

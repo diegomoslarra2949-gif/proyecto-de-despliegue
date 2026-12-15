@@ -4,7 +4,7 @@ from django.db import models
 from app_catalogo.models import Servicio
 from app_usuarios.models import Mascota
 
-
+#esta clase la utlizo para crear la tabla de citas en la base de datos, donde se guardan las citas solicitadas por los clientes para sus mascotas, con el servicio que desean, la fecha y hora de la cita, el estado de la cita y observaciones adicionales.
 class Cita(models.Model):
     ESTADOS = [
         ("SOLICITADA", "Solicitada"),

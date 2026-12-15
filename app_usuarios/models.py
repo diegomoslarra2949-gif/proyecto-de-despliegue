@@ -10,6 +10,9 @@ class Perfil(models.Model):
     direccion = models.CharField(max_length=200, blank=True, verbose_name="Dirección", validators=[validar_direccion])
     barrio = models.CharField(max_length=80, blank=True, verbose_name="Barrio", validators=[validar_barrio])
 
+    class Meta:
+        verbose_name = "Perfil"
+        verbose_name_plural = "Perfiles"
     def __str__(self):
         return f"Perfil de {self.usuario.username}"
 

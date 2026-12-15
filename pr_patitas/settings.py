@@ -164,3 +164,18 @@ else:
 
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Patitas del Valle <no-responder@patitas.example>")
 PASSWORD_RESET_TIMEOUT = 3600  # el enlace vale 1 hora    
+JAZZMIN_SETTINGS = {
+    "welcome_sign": "Panel de gestión de Patitas del Valle",
+    "order_with_respect_to": ["app_catalogo", "app_pedidos", "app_agenda", "app_usuarios", "auth"],
+    "icons": {
+        "auth.User": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "app_agenda.Cita": "fas fa-calendar-check",
+        "app_catalogo.Categoria": "fas fa-tags",
+        "app_catalogo.Producto": "fas fa-box-open",
+        "app_catalogo.Servicio": "fas fa-concierge-bell",
+        "app_pedidos.Pedido": "fas fa-shopping-bag",
+        "app_usuarios.Mascota": "fas fa-paw",
+        "app_usuarios.Perfil": "fas fa-id-card",
+    },
+}

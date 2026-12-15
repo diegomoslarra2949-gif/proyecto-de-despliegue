@@ -1,0 +1,4 @@
+<p>Hola {{ user.get_username }},</p>
+<p>Recibimos una solicitud para crear una nueva contraseña en Patitas del Valle.</p>
+<p><a href="{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}">Crear una nueva contraseña</a> (el enlace vale 1 hora).</p>
+<p>Si usted no lo pidió, ignore este mensaje: su contraseña no cambia.</p>

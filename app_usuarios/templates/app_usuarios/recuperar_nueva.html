@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Nueva contraseña{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    {% if validlink %}
+    <h1 class="h3 mb-3">Cree su nueva contraseña</h1>
+    {% if form.errors %}
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        {% for campo in form %}{% for error in campo.errors %}<li>{{ error }}</li>{% endfor %}{% endfor %}
+        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label" for="id_new_password1">Nueva contraseña</label>
+        <input class="form-control" type="password" name="new_password1" id="id_new_password1" autocomplete="new-password" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="id_new_password2">Repita la contraseña</label>
+        <input class="form-control" type="password" name="new_password2" id="id_new_password2" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-success" type="submit">Guardar contraseña</button>
+    </form>
+    {% else %}
+    <div class="alert alert-danger">
+      El enlace no es válido o ya fue usado. <a href="{% url 'password_reset' %}">Solicite uno nuevo</a>.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

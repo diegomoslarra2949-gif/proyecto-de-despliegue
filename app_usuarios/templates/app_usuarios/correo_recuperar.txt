@@ -1,0 +1,8 @@
+Hola {{ user.get_username }},
+
+Recibimos una solicitud para crear una nueva contraseña en Patitas del Valle.
+Abra este enlace para hacerlo (vale 1 hora):
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Si usted no lo pidió, ignore este mensaje: su contraseña no cambia.

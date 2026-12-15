@@ -1,6 +1,9 @@
 from django.contrib.auth.models import Group, User
 from django.test import TestCase
 from django.urls import reverse
+import re # es para buscar el enlace en el correo de recuperación de contraseña
+
+from django.core import mail # sirve para revisar los correos enviados durante las pruebas
 
 from .models import Perfil
 from .permisos import ROL_ADMINISTRADOR, ROL_CLIENTE, crear_roles, es_administrador
@@ -156,3 +159,29 @@ class RolesTests(TestCase):
         self.client.force_login(self.admin)
         respuesta = self.client.get("/admin/app_catalogo/producto/")
         self.assertEqual(respuesta.status_code, 200)
+        
+    class RecuperarContrasenaTests(TestCase):
+        def setUp(self):
+            self.usuario = User.objects.create_user("ana", "ana@correo.example", "ClaveSegura#2026")
+
+        def test_correo_registrado_recibe_el_enlace(self):
+            respuesta = self.client.post(reverse("password_reset"), {"email": "ana@correo.example"})
+            self.assertRedirects(respuesta, reverse("password_reset_done"))
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertIn("/usuarios/recuperar/", mail.outbox[0].body)
+
+        def test_correo_desconocido_responde_igual_y_no_envia_nada(self):
+            respuesta = self.client.post(reverse("password_reset"), {"email": "nadie@correo.example"})
+            self.assertRedirects(respuesta, reverse("password_reset_done"))
+            self.assertEqual(len(mail.outbox), 0)
+
+        def test_flujo_completo_cambia_la_contrasena(self):
+            self.client.post(reverse("password_reset"), {"email": "ana@correo.example"})
+            enlace = re.search(r"https?://testserver(\S+)", mail.outbox[0].body).group(1)
+            respuesta = self.client.get(enlace, follow=True)
+            formulario = respuesta.redirect_chain[-1][0]
+            respuesta = self.client.post(
+                formulario, {"new_password1": "OtraClave#2027x", "new_password2": "OtraClave#2027x"}
+            )
+            self.assertRedirects(respuesta, reverse("password_reset_complete"))
+            self.assertTrue(self.client.login(username="ana", password="OtraClave#2027x"))    

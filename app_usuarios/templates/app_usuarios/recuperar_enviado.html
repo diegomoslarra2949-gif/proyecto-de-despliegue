@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Revise su correo{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="h3 mb-3">Revise su correo</h1>
+    <p>Si ese correo está registrado, le enviamos un enlace para crear una nueva contraseña. Puede tardar unos minutos; revise también la carpeta de spam.</p>
+    <p class="text-muted">El enlace vale 1 hora y solo se puede usar una vez.</p>
+    <a class="btn btn-success" href="{% url 'login' %}">Volver a ingresar</a>
+  </div>
+</div>
+{% endblock %}

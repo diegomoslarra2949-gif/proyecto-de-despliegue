@@ -16,8 +16,12 @@ def lista_productos(request):
 
     if categoria_id.isdigit():
         productos = productos.filter(categoria_id=int(categoria_id))
+
     if busqueda:
         productos = productos.filter(nombre__icontains=busqueda)
+
+    if request.GET.get("economicos"):
+        productos = productos.filter(precio__lt=50000)
 
     contexto = {
         "productos": productos,
@@ -25,10 +29,7 @@ def lista_productos(request):
         "categoria_id": categoria_id,
         "busqueda": busqueda,
     }
-    if request.GET.get("economicos"):
-        productos = productos.filter(precio__lt=50000)
     return render(request, "app_catalogo/productos.html", contexto)
-
 
 def detalle_producto(request, id):
     producto = get_object_or_404(Producto, id=id, disponible=True)

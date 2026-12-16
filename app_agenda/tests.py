@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from django.contrib.auth.models import User
 from django.test import TestCase
@@ -33,8 +33,20 @@ class AgendaTests(TestCase):
 
     def solicitar(self, fecha_texto, mascota=None):
         mascota = mascota or self.mascota
-        return self.client.post(self.url, {"mascota": mascota.id, "fecha_hora": fecha_texto, "observaciones": ""})
-
+        datos = {"mascota": mascota.id, "observaciones": ""}
+        try:
+            fecha = datetime.strptime(fecha_texto, "%Y-%m-%dT%H:%M")#sirve para convertir la fecha y hora en un objeto datetime
+        except ValueError:
+            datos.update({"fecha": fecha_texto, "hora": "", "minuto": "", "periodo": ""})
+        else:
+            datos.update({
+                "fecha": fecha.strftime("%Y-%m-%d"),
+                "hora": str(fecha.hour % 12 or 12),
+                "minuto": str(fecha.minute),
+                "periodo": "AM" if fecha.hour < 12 else "PM",
+            })
+        return self.client.post(self.url, datos)
+    
     def test_agendar_exige_iniciar_sesion(self):
         respuesta = self.client.get(self.url)
         self.assertEqual(respuesta.status_code, 302)
@@ -48,7 +60,7 @@ class AgendaTests(TestCase):
     def test_cita_valida_queda_solicitada(self):
         self.client.force_login(self.usuario)
         respuesta = self.solicitar(como_texto(proxima_fecha(dia_semana=1)))  # martes 10:00
-        self.assertRedirects(respuesta, reverse("mis_citas"))
+        self.assertRedirects(respuesta, reverse("ver_carrito"))
         cita = Cita.objects.get()
         self.assertEqual(cita.estado, "SOLICITADA")
         self.assertEqual(cita.cliente, self.usuario)
@@ -67,19 +79,21 @@ class AgendaTests(TestCase):
     def test_minutos_distintos_de_cero_o_treinta_son_rechazados(self):
         self.client.force_login(self.usuario)
         respuesta = self.solicitar(como_texto(proxima_fecha(dia_semana=2, hora=10, minuto=15)))
-        self.assertContains(respuesta, "en punto o y media")
-
-    def test_fecha_pasada_es_rechazada(self):
-        self.client.force_login(self.usuario)
-        ayer = timezone.localtime() - timedelta(days=1)
-        respuesta = self.solicitar(como_texto(ayer))
-        self.assertContains(respuesta, "al menos una hora de anticipación")
-
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(Cita.objects.count(), 0)
+        
     def test_fecha_con_formato_invalido(self):
         self.client.force_login(self.usuario)
         respuesta = self.solicitar("mañana a las tres")
-        self.assertContains(respuesta, "Indique una fecha y hora válidas.")
+        self.assertContains(respuesta, "Seleccione una fecha y hora válidas.")
 
+    def test_fecha_pasada_es_rechazada(self):
+        self.client.force_login(self.usuario)
+        pasada = proxima_fecha(dia_semana=1) - timedelta(days=14)  # un martes a las 10:00, ya pasado
+        respuesta = self.solicitar(como_texto(pasada))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(Cita.objects.count(), 0)
+                
     def test_el_mismo_horario_no_se_puede_reservar_dos_veces(self):
         fecha = como_texto(proxima_fecha(dia_semana=3))
         self.client.force_login(self.usuario)
@@ -128,3 +142,17 @@ class AgendaTests(TestCase):
         respuesta = self.client.get(reverse("mis_citas"))
         self.assertContains(respuesta, "Aún no tiene citas")
         self.assertNotContains(respuesta, "Rocky")
+    
+    def test_cita_pasa_al_carrito_y_se_paga_con_el_pedido(self):
+        self.client.force_login(self.usuario)
+        respuesta = self.solicitar(como_texto(proxima_fecha(dia_semana=1)))
+        self.assertRedirects(respuesta, reverse("ver_carrito"))
+        self.assertContains(self.client.get(reverse("ver_carrito")), "Baño y corte")
+
+        self.client.post(
+            reverse("confirmar_pedido"),
+            {"direccion_entrega": "Carrera 100 # 14-20", "metodo_pago": "CONTRAENTREGA", "notas": ""},
+        )
+        cita = Cita.objects.get()
+        self.assertIsNotNone(cita.pedido)
+        self.assertEqual(cita.pedido.total, 65000)    

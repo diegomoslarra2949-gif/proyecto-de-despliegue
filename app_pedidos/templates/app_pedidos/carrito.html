@@ -5,7 +5,9 @@
 {% block contenido %}
 <h1 class="h3 mb-3">Su carrito de compras</h1>
 
+{% if items or citas %}
 {% if items %}
+<h2 class="h5">Productos</h2>
 <div class="table-responsive">
   <table class="table align-middle">
     <thead>
@@ -33,20 +35,47 @@
       </tr>
       {% endfor %}
     </tbody>
-    <tfoot>
-      <tr><th colspan="3" class="text-end">Total</th><th class="precio">${{ total|floatformat:0 }}</th><th></th></tr>
-    </tfoot>
   </table>
-  <p class="text-end">Unidades en el carrito: <strong>{{ carrito_cantidad }}</strong></p>
 </div>
+{% endif %}
 
-<div class="d-flex gap-2">
+{% if citas %}
+<h2 class="h5 mt-4">Servicios agendados (por pagar)</h2>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Servicio</th><th>Mascota</th><th>Fecha y hora</th><th>Precio</th><th></th></tr></thead>
+    <tbody>
+      {% for cita in citas %}
+      <tr>
+        <td>{{ cita.servicio.nombre }}</td>
+        <td>{{ cita.mascota.nombre }}</td>
+        <td>{{ cita.fecha_hora|date:"d/m/Y H:i" }}</td>
+        <td>${{ cita.servicio.precio|floatformat:0 }}</td>
+        <td>
+          <form method="post" action="{% url 'cancelar_cita' cita.id %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger" type="submit">Quitar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<p class="text-end mb-1">Unidades en el carrito: <strong>{{ carrito_cantidad }}</strong></p>
+<p class="text-end fs-4">Total a pagar: <strong class="precio">${{ total|floatformat:0 }}</strong></p>
+
+<div class="d-flex gap-2 flex-wrap">
   <a class="btn btn-success" href="{% url 'confirmar_pedido' %}">Confirmar pedido</a>
   <a class="btn btn-outline-secondary" href="{% url 'lista_productos' %}">Seguir comprando</a>
+  {% if items %}
   <form method="post" action="{% url 'vaciar_carrito' %}">
     {% csrf_token %}
-    <button class="btn btn-outline-danger" type="submit">Vaciar carrito</button>
+    <button class="btn btn-outline-danger" type="submit">Vaciar productos</button>
   </form>
+  {% endif %}
 </div>
 {% else %}
 <div class="alert alert-light border">

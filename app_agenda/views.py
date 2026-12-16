@@ -201,13 +201,8 @@ def agendar(request, servicio_id):
                 observaciones=datos["observaciones"],
             )
 
-            messages.success(
-                request,
-                "Su cita fue solicitada. Le confirmaremos pronto."
-            )
-
-            # Enviamos al usuario a la sección donde puede ver sus citas.
-            return redirect("mis_citas")
+            messages.success(request, "Su cita quedó reservada. Páguela desde el carrito para confirmarla.")
+            return redirect("ver_carrito")
 
     # Enviamos la información necesaria para mostrar el formulario.
     contexto = {

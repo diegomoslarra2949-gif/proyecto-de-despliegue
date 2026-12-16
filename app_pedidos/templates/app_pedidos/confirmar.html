@@ -16,6 +16,12 @@
         <span>${{ item.subtotal|floatformat:0 }}</span>
       </li>
       {% endfor %}
+      {% for cita in citas %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>Cita: {{ cita.servicio.nombre }} ({{ cita.mascota.nombre }}, {{ cita.fecha_hora|date:"d/m H:i" }})</span>
+        <span>${{ cita.servicio.precio|floatformat:0 }}</span>
+      </li>
+      {% endfor %}
       <li class="list-group-item d-flex justify-content-between fw-bold">
         <span>Total</span><span class="precio">${{ total|floatformat:0 }}</span>
       </li>

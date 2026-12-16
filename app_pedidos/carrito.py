@@ -5,6 +5,7 @@ from app_catalogo.models import Producto
 CLAVE_SESION = "carrito"
 
 
+
 def leer(request):
     return request.session.get(CLAVE_SESION, {})
 

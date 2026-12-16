@@ -2,7 +2,7 @@ from django.conf import settings
 from django.db import models
 from app_usuarios.validadores import validar_direccion
 
-from app_catalogo.models import Producto
+from app_catalogo.models import Producto, Servicio
 
 
 class Pedido(models.Model):

@@ -21,7 +21,9 @@ class Cita(models.Model):
     estado = models.CharField(max_length=10, choices=ESTADOS, default="SOLICITADA")
     observaciones = models.CharField(max_length=200, blank=True)
     creada_en = models.DateTimeField(auto_now_add=True)
-    
+    pedido = models.ForeignKey(
+        "app_pedidos.Pedido", null=True, blank=True, on_delete=models.SET_NULL, related_name="citas"
+    )
 
     class Meta:
         ordering = ["fecha_hora"]

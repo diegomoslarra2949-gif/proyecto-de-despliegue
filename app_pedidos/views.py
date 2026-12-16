@@ -19,22 +19,20 @@ from . import carrito
 
 # Importamos los modelos donde se guardan los pedidos y sus productos.
 from .models import DetallePedido, Pedido
+from app_agenda.models import Cita
 
-
+def citas_por_pagar(usuario):
+    if not usuario.is_authenticated:
+        return Cita.objects.none()
+    return Cita.objects.filter(
+        cliente=usuario, pedido__isnull=True, estado="SOLICITADA"
+    ).select_related("servicio", "mascota")
 # Esta función muestra los productos que el usuario ha agregado al carrito.
 def ver_carrito(request):
-
-    # Obtenemos los productos del carrito y el valor total de la compra.
-    items, total = carrito.detallar(request)
-
-    # Enviamos la información a la página del carrito.
-    return render(
-        request,
-        "app_pedidos/carrito.html",
-        {"items": items, "total": total}
-    )
-
-
+    items, total_productos = carrito.detallar(request)
+    citas = list(citas_por_pagar(request.user))
+    total = total_productos + sum(c.servicio.precio for c in citas)
+    return render(request, "app_pedidos/carrito.html", {"items": items, "citas": citas, "total": total})
 # Esta función permite agregar un producto al carrito.
 # Solo se puede ejecutar cuando se envía el formulario.
 @require_POST
@@ -129,10 +127,10 @@ def vaciar_carrito(request):
 def confirmar_pedido(request):
 
     # Obtenemos los productos del carrito y calculamos el valor total.
-    items, total = carrito.detallar(request)
-
-    # Verificamos que el usuario tenga productos antes de continuar.
-    if not items:
+    items, total_productos = carrito.detallar(request)
+    citas = list(citas_por_pagar(request.user))
+    total = total_productos + sum(c.servicio.precio for c in citas)
+    if not items and not citas:
         messages.warning(
             request,
             "Su carrito está vacío. Agregue productos antes de confirmar."
@@ -234,6 +232,10 @@ def confirmar_pedido(request):
 
                     # Guardamos el nuevo valor del inventario.
                     producto.save(update_fields=["stock"])
+                
+                for cita in citas:
+                    cita.pedido = pedido
+                    cita.save(update_fields=["pedido"])
 
             # Después de registrar el pedido, dejamos el carrito vacío.
             carrito.vaciar(request)
@@ -254,6 +256,7 @@ def confirmar_pedido(request):
         "datos": datos,
         "errores": errores,
         "metodos_pago": Pedido.METODOS_PAGO,
+        "citas": citas,
     }
 
     # Mostramos la página para que el usuario revise y confirme su compra.

@@ -29,6 +29,7 @@ class Mascota(models.Model):
     especie = models.CharField(max_length=5, choices=ESPECIES, default="PERRO")
     raza = models.CharField(max_length=60, blank=True)
     edad_anios = models.PositiveSmallIntegerField(default=1, verbose_name="Edad (años)")
+    
 
     def __str__(self):
         return f"{self.nombre} ({self.get_especie_display()})"
